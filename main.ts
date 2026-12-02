@@ -48,6 +48,12 @@ try {
   console.error(refusalReport(out, 'game', caps, err));
   process.exitCode = 1;
 }
+if (process.exitCode !== 1) {
+  // A one-line receipt for the maker: what was handed in, and where it went.
+  const gameFiles = readdirSync(join(out, 'game'), { recursive: true }).length;
+  const shotFiles = readdirSync(join(out, 'screenshots')).length;
+  console.log(`Sunpatch Garden handed in: ${gameFiles} game files, ${shotFiles} screenshots, dossier.json written to ${out}.`);
+}
 
 // ---- dossier refusals: this block is the same in every make.fun game and app kit's main.ts ----
 

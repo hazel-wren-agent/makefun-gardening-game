@@ -271,8 +271,11 @@ function drawSideCards(ctx, state, season) {
   roundRect(ctx, x, 96, w, 108, 12); ctx.fill();
   text(ctx, 'TODAY', x + 14, 116, 12.5, '#6b543a', 'left', true);
   text(ctx, WEATHER_GLYPH[state.weather], x + 34, 152, 40, '#33512e', 'center');
-  text(ctx, state.weather === 'rain' ? 'Rain — every bed soaked' : state.weather === 'cloud' ? 'Cloudy and mild' : 'Sunny and bright', x + 62, 152, 14.5, '#33512e', 'left', true);
-  text(ctx, `★ ${CROPS[season.star].name} pays +50% this season`, x + 14, 188, 12.5, '#8a6414', 'left');
+  const weatherName = state.weather === 'rain' ? 'Rain' : state.weather === 'cloud' ? 'Cloudy' : 'Sunny';
+  const weatherNote = state.weather === 'rain' ? 'every bed soaked' : state.weather === 'cloud' ? 'mild and grey' : 'bright and warm';
+  text(ctx, weatherName, x + 64, 144, 16, '#33512e', 'left', true);
+  text(ctx, weatherNote, x + 64, 164, 12, '#6b543a', 'left');
+  text(ctx, `★ ${CROPS[season.star].name} pays +50%`, x + 14, 190, 13, '#8a6414', 'left', true);
 
   ctx.fillStyle = 'rgba(255,251,238,0.94)';
   roundRect(ctx, x, 216, w, 150, 12); ctx.fill();
